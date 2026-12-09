@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How AI Is Built and Implemented — REV 1.5</title>
+<title>How AI Is Built and Implemented — REV 1.6</title>
 <meta name="description" content="High-level overview of how modern AI systems are built (data, pretraining, post-training, evaluation) and implemented (serving, orchestration, applications), with diagrams, a training-compute chart, and confidence-tagged provenance.">
 <style>
 :root{
@@ -131,7 +131,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <h1>How AI Is Built and Implemented</h1>
   <p class="sub">The lifecycle, the mechanism inside the model, the scale economics, and the software layer that turns a model into a product.</p>
   <div class="meta">
-    <span class="pill rev">REV 1.5</span>
+    <span class="pill rev">REV 1.6</span>
     <span class="pill">December 9, 2026</span>
     <span class="pill">Confidence-tagged · provenance at end</span>
     <a class="dl" href="how-ai-is-built-light.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download PDF · light</a>
@@ -230,7 +230,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </ul>
 
 <h2 id="scale" class="s3">3. Scale: why building is a capital project</h2>
-<p>Capability has tracked training compute closely, so labs have scaled it relentlessly. Epoch AI's trend dashboard puts frontier language-model training compute at about 5× per year since 2020, a doubling roughly every 5.2 months, with training costs rising about 3.5× per year. A separate Epoch analysis finds the power drawn by frontier training runs roughly doubling each year (2.1× per year since 2010). <span class="tag hi">HIGH</span></p>
+<p>Capability has tracked training compute closely, so labs have scaled it relentlessly. Epoch AI's trend dashboard puts frontier language-model training compute at about 5× per year since 2020, a doubling roughly every 5.2 months, with training costs rising about 3.5× per year, a doubling about every seven months. A separate Epoch analysis finds the power drawn by frontier training runs roughly doubling each year (2.1× per year since 2010). <span class="tag hi">HIGH</span></p>
 
 <figure>
 <div class="legend">
@@ -282,10 +282,26 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <text class="lb" x="606" y="52" text-anchor="end">Grok 3 · GPT-4.5 · Grok 4</text>
 <text class="lb" x="668.0" y="40" text-anchor="end">GPT-6 Astra</text>
 </svg>
-<figcaption><b>Figure 3.</b> About nine orders of magnitude in fourteen years. Marker shape encodes provenance: circles are developer-reported, triangles are third-party estimates. Hover a marker for its value. No lab has disclosed the compute of a 2025–26 frontier run; those four points are Epoch AI's estimates, and the bar on GPT-6 Astra shows Epoch's range.</figcaption>
+<figcaption><b>Figure 3.</b> About nine orders of magnitude in fourteen years. Marker shape encodes provenance: circles are developer-reported, triangles are third-party estimates. Hover a marker for its value. No lab has disclosed the compute of a 2025–26 frontier run; those four points are Epoch AI's estimates, and the bar on GPT-6 Astra shows Epoch's range. The flagship models released in November 2026 are not plotted, because they do not yet appear in Epoch's data.</figcaption>
 </figure>
 
 <p>Epoch's own estimates put GPT-4 at about 2e25 FLOP and Gemini Ultra at about 5e25, against GPT-3's roughly 3e23 in 2020. <span class="tag hi">HIGH</span> The largest runs it has estimated since then sit between about 3.5e26 (Grok 3, February 2025) and 9.4e26 (GPT-6 Astra, September 2026), with the Astra figure uncertain to within roughly a factor of two either way. Grok 3 was the first model in Epoch's dataset estimated above 1e26. <span class="tag md">MED</span></p>
+
+<h3>The capital, in December 2026</h3>
+<p>The same growth now shows up in buildings and budgets. Epoch estimates that the largest operating AI data center, Colossus 2 in Memphis, draws about 1.25 gigawatts of IT power and holds about 1.5 million <span class="term">H100-equivalents</span>, meaning compute expressed as the number of Nvidia H100 chips that would supply it. A second site has also passed 1 gigawatt. Epoch puts a typical 1-gigawatt site at roughly $38 billion of up-front capital and about two years to build. <span class="tag md">MED</span> This is the plant a frontier training run occupies, and it is paid for before the first token is sold, which is the capital side of the split in Section 1.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Measure</th><th>Reading</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>Largest site</td><td>Colossus 2: about 1.25 GW of IT power and 1.5 million H100-equivalents. A second site is above 1 GW</td><td>Epoch AI estimate, December 2026</td></tr>
+<tr><td>Cost of 1 GW</td><td>Roughly $38 billion of up-front capital</td><td>Epoch AI estimate</td></tr>
+<tr><td>Build time</td><td>About 2 years for a gigawatt-scale site, with a range of 1 to 3.6</td><td>Epoch AI estimate</td></tr>
+<tr><td>Chip sales</td><td>AI chips sold per quarter: 6.3 million H100-equivalents in Q2 2026, up from 0.8 million in Q1 2024, or about 2.5× per year</td><td>Epoch AI estimate</td></tr>
+<tr><td>2026 spending</td><td>Capital spending of about $720 to $740 billion across four companies: Amazon about $220 billion, Alphabet $195 to $205 billion, Microsoft about $170 billion, Meta $135 to $145 billion</td><td>Company guidance with Q3 2026 results</td></tr>
+</tbody>
+</table>
+</div>
+<p>The spending row is each company's own forecast of total capital spending, not of AI spending alone. Epoch's site figures are estimates with wide error bars. <span class="tag md">MED</span></p>
 
 <h3>The physical stack, bottom to top</h3>
 <div class="tablewrap">
@@ -575,6 +591,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <li><span class="tag hi">HIGH</span>The 5× per year compute trend, 5.2-month doubling time and 3.5× per year cost trend, re-checked against Epoch AI's trends page on Dec 9, 2026 (the page is marked updated Nov. 5, 2026); the power trend is from Epoch's separate power-usage analysis.</li>
   <li><span class="tag hi">HIGH</span>All eight 2012–2024 chart points, re-checked on Oct 20, 2026 against Epoch's notable-models data (via Our World in Data's copy) and Epoch's frontier-models file; six of them (AlexNet, GPT-3, PaLM, GPT-4, Gemini Ultra and Llama 3.1 405B) were confirmed again in the frontier-models file on Dec 9, 2026. GPT-3, PaLM and Llama 3.1 405B are developer-reported values; the rest are third-party estimates, and Epoch rates its Gemini Ultra figure speculative.</li>
   <li><span class="tag md">MED</span>The stack table's "binding constraint" column is the author's synthesis.</li>
+  <li><span class="tag md">MED</span>The Section 3 data-center and chip-sales figures are Epoch AI estimates, read on Dec 9, 2026 from its trends page (marked updated Nov. 5, 2026) and its data-center power chart (marked updated Dec. 8, 2026). Epoch says its site power estimates may be off by a factor of up to 1.4.</li>
+  <li><span class="tag md">MED</span>The 2026 capital-spending figures are company guidance given with third-quarter results in late October 2026, as tallied by a third-party tracker; the Amazon and Microsoft figures were also checked against press coverage. They are forecasts and cover all capital spending.</li>
   <li><span class="tag hi">HIGH</span>Section 6 mechanism: one-directional forward pass, residual-stream refinement, logit lens as a read-out, and the placement of backpropagation, self-correction and search. Standard usage in the ML and interpretability literature.</li>
   <li><span class="tag md">MED</span>The ≈3× training-to-inference cost per token is the standard rule of thumb (forward ≈ 2·N·D FLOP, full step ≈ 6·N·D), not a measured figure for any named model.</li>
   <li><span class="tag lo">LOW</span>The per-layer percentages and attention weights in Figure 7 and the hypothesis bars in Figure 8 are illustrative constructions, not measurements.</li>
@@ -582,6 +600,11 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <li><span class="tag md">MED</span>Section 5 status badges (Partial / Rare / Unsolved) are the author's assessment of typical 2026 production deployments, inferred from the incident record; they are not survey data. Counts of exposed MCP servers, CVEs and downloads are as reported by security vendors and researchers with a commercial interest in the topic. The reference-server advisory is cited from the GitHub advisory itself; Adversa AI's November digest is where it was found.</li>
   <li><span class="tag lo">LOW</span>The "up to 200,000 vulnerable MCP instances" figure is an extrapolation by OX Security, not a scan.</li>
   <li><span class="tag md">MED</span>The four 2025–26 chart points are Epoch AI estimates, not lab disclosures; Epoch rates Grok 3, GPT-4.5 and GPT-6 Astra likely and Grok 4 speculative. All four were unchanged on Dec 9, 2026, when GPT-6 Astra was still the most recent model in Epoch's frontier-models file (last updated Nov. 16, 2026) with a compute estimate; no model released since then appears there with one.</li>
+</ul>
+
+<h3>Changes in REV 1.6 (December 9, 2026)</h3>
+<ul>
+  <li><span class="term">Section 3 updated.</span> Added "The capital, in December 2026": the largest operating AI data centers, the cost and build time of a gigawatt site, the growth in AI chip sales, and the 2026 capital-spending guidance of the four largest buyers. The trend paragraph now gives the doubling time for training cost, and the Figure 3 caption says why the November 2026 flagship models are not plotted.</li>
 </ul>
 
 <h3>Changes in REV 1.5 (December 9, 2026)</h3>
@@ -608,10 +631,13 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 
 <h3>Sources</h3>
 <ul>
-  <li><a href="https://epoch.ai/trends">Epoch AI — Trends in Artificial Intelligence</a> (compute growth rate, doubling time, cost and power growth)</li>
+  <li><a href="https://epoch.ai/trends">Epoch AI — Trends in Artificial Intelligence</a> (compute growth rate, doubling time, cost growth, chip sales, data-center cost and build time)</li>
   <li><a href="https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year">Epoch AI — Training compute of frontier AI models grows by 4–5× per year</a> (GPT-3, GPT-4, Gemini Ultra estimates)</li>
   <li><a href="https://epoch.ai/data/ai-models">Epoch AI — Data on AI Models</a> (notable and frontier models datasets, including the 2025–26 estimates)</li>
   <li><a href="https://epoch.ai/data-insights/power-usage-trend">Epoch AI — Power usage of frontier training runs</a> (2.1× per year)</li>
+  <li><a href="https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity">Epoch AI — Largest AI data centers by power capacity</a> (operating capacity, December 2026)</li>
+  <li><a href="https://valueaddvc.com/ai-spending">Value Add VC — Big Tech AI spending 2026</a> (company capital-spending guidance as of October 29, 2026)</li>
+  <li><a href="https://finance.yahoo.com/technology/ai/articles/ai-hyperscalers-expected-finish-spending-081101595.html">Business Insider, via Yahoo Finance — AI hyperscalers' 2026 capital spending</a> (October 30, 2026)</li>
   <li><a href="https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/">Help Net Security — Prompt injection still drives most agentic AI security failures in production (OWASP 2026 report coverage)</a></li>
   <li><a href="https://the-agent-report.com/2026/07/mcp-security-landscape-2026-vulnerabilities-mitigations/">The Agent Report — MCP Security in Q3 2026: CVEs, exposed servers, mitigations</a></li>
   <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-security-crisis-20260504-csa-styled/">Cloud Security Alliance — MCP Security Crisis: systemic design flaws in AI agent infrastructure</a></li>
@@ -631,7 +657,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </ul>
 
 <footer>
-  How AI Is Built and Implemented · REV 1.5 · December 9, 2026 · Vendor-reported and third-party figures are kept distinct throughout.
+  How AI Is Built and Implemented · REV 1.6 · December 9, 2026 · Vendor-reported and third-party figures are kept distinct throughout.
 </footer>
 
 </div>
