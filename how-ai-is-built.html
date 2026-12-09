@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How AI Is Built and Implemented — REV 1.6</title>
+<title>How AI Is Built and Implemented — REV 1.7</title>
 <meta name="description" content="High-level overview of how modern AI systems are built (data, pretraining, post-training, evaluation) and implemented (serving, orchestration, applications), with diagrams, a training-compute chart, and confidence-tagged provenance.">
 <style>
 :root{
@@ -131,7 +131,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <h1>How AI Is Built and Implemented</h1>
   <p class="sub">The lifecycle, the mechanism inside the model, the scale economics, and the software layer that turns a model into a product.</p>
   <div class="meta">
-    <span class="pill rev">REV 1.6</span>
+    <span class="pill rev">REV 1.7</span>
     <span class="pill">December 9, 2026</span>
     <span class="pill">Confidence-tagged · provenance at end</span>
     <a class="dl" href="how-ai-is-built-light.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download PDF · light</a>
@@ -237,10 +237,11 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <span><svg width="14" height="14" viewBox="0 0 14 14" style="width:14px;display:inline-block"><circle cx="7" cy="7" r="6" fill="var(--pt-blue)"/></svg>Developer-reported (circle)</span>
   <span><svg width="14" height="14" viewBox="0 0 14 14" style="width:14px;display:inline-block"><polygon points="7,1 1,13 13,13" fill="var(--pt-amber)"/></svg>Third-party estimate (triangle)</span>
   <span><svg width="12" height="14" viewBox="0 0 12 14" style="width:12px;display:inline-block"><g stroke="var(--pt-amber)" stroke-width="1.6"><line x1="6" y1="1" x2="6" y2="13"/><line x1="2" y1="1" x2="10" y2="1"/><line x1="2" y1="13" x2="10" y2="13"/></g></svg>Range of Epoch's estimate</span>
+  <span><svg width="12" height="14" viewBox="0 0 12 14" style="width:12px;display:inline-block"><line x1="6" y1="0" x2="6" y2="14" stroke="var(--ink2)" stroke-width="1.8" stroke-dasharray="4 3"/></svg>Released, compute not disclosed</span>
 </div>
 <svg viewBox="0 0 760 420" role="img" aria-labelledby="f3t f3d">
 <title id="f3t">Training compute of landmark AI models, 2012 to 2026, log scale</title>
-<desc id="f3d">AlexNet 2012 4.7e17 FLOP; Transformer 2017 7.4e18; BERT-Large 2018 2.9e20; GPT-3 2020 3.1e23; PaLM 2022 2.5e24; GPT-4 2023 2.1e25; Gemini Ultra 2023 5e25; Llama 3.1 405B 2024 3.8e25; Grok 3 2025 3.5e26; GPT-4.5 2025 3.8e26; Grok 4 2025 5e26; GPT-6 Astra 2026 9.4e26 with a range of about 5e26 to 2e27.</desc>
+<desc id="f3d">AlexNet 2012 4.7e17 FLOP; Transformer 2017 7.4e18; BERT-Large 2018 2.9e20; GPT-3 2020 3.1e23; PaLM 2022 2.5e24; GPT-4 2023 2.1e25; Gemini Ultra 2023 5e25; Llama 3.1 405B 2024 3.8e25; Grok 3 2025 3.5e26; GPT-4.5 2025 3.8e26; Grok 4 2025 5e26; GPT-6 Astra 2026 9.4e26 with a range of about 5e26 to 2e27. A dashed vertical line in late 2026 marks five flagship models that have no disclosed or estimated training compute: Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra and Gemini 4 Neon.</desc>
 <g stroke="var(--grid)" stroke-width="1">
 <line x1="80" y1="330" x2="730" y2="330"/><line x1="80" y1="300" x2="730" y2="300"/><line x1="80" y1="270" x2="730" y2="270"/><line x1="80" y1="240" x2="730" y2="240"/><line x1="80" y1="210" x2="730" y2="210"/><line x1="80" y1="180" x2="730" y2="180"/><line x1="80" y1="150" x2="730" y2="150"/><line x1="80" y1="120" x2="730" y2="120"/><line x1="80" y1="90" x2="730" y2="90"/><line x1="80" y1="60" x2="730" y2="60"/><line x1="80" y1="30" x2="730" y2="30"/>
 </g>
@@ -254,6 +255,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <text class="ax" x="405" y="408">Release year</text>
 </g>
 <text class="ax" x="80" y="16">Training compute (FLOP, log scale)</text>
+<g><line x1="686" y1="30" x2="686" y2="360" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="5 4"/><title>Released September to November 2026 with no disclosed or estimated training compute: Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra, Gemini 4 Neon</title></g>
+<line x1="672" y1="268" x2="686" y2="268" stroke="var(--ink2)" stroke-width="1.2"/>
+<rect x="480" y="216" width="192" height="104" rx="8" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.2"/>
+<text class="lb" x="492" y="237">Compute not disclosed</text>
+<text class="s" x="492" y="255">Released Sep–Nov 2026:</text>
+<text class="s" x="492" y="273">Claude Opus 5.5 · Fable 5.2</text>
+<text class="s" x="492" y="290">Gemini 4 Carbon · Neon</text>
+<text class="s" x="492" y="307">GPT-6.2 Astra</text>
 <g stroke="var(--pt-amber)" stroke-width="1.6"><line x1="676.0" y1="51.0" x2="676.0" y2="69.0"/><line x1="671.0" y1="51.0" x2="681.0" y2="51.0"/><line x1="671.0" y1="69.0" x2="681.0" y2="69.0"/><title>Epoch AI range for GPT-6 Astra: about 5e26 to 2e27 FLOP</title></g>
 <g fill="var(--pt-amber)" stroke="var(--bg)" stroke-width="2">
 <polygon points="110.5,331.8 103.5,344.8 117.5,344.8"><title>AlexNet (2012): ~4.7e17 FLOP — third-party estimate</title></polygon>
@@ -278,14 +287,31 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <text class="lb" x="484" y="142" text-anchor="end">PaLM 540B</text>
 <text class="lb" x="523" y="117" text-anchor="end">GPT-4</text>
 <text class="lb" x="556" y="84" text-anchor="end">Gemini Ultra</text>
-<text class="lb" x="602" y="122">Llama 3.1 405B</text>
+<text class="lb" x="602" y="122" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" style="paint-order:stroke">Llama 3.1 405B</text>
 <text class="lb" x="606" y="52" text-anchor="end">Grok 3 · GPT-4.5 · Grok 4</text>
 <text class="lb" x="668.0" y="40" text-anchor="end">GPT-6 Astra</text>
 </svg>
-<figcaption><b>Figure 3.</b> About nine orders of magnitude in fourteen years. Marker shape encodes provenance: circles are developer-reported, triangles are third-party estimates. Hover a marker for its value. No lab has disclosed the compute of a 2025–26 frontier run; those four points are Epoch AI's estimates, and the bar on GPT-6 Astra shows Epoch's range. The flagship models released in November 2026 are not plotted, because they do not yet appear in Epoch's data.</figcaption>
+<figcaption><b>Figure 3.</b> About nine orders of magnitude in fourteen years. Marker shape encodes provenance: circles are developer-reported, triangles are third-party estimates. Hover a marker for its value. No lab has disclosed the compute of a 2025–26 frontier run; those four points are Epoch AI's estimates, and the bar on GPT-6 Astra shows Epoch's range. The dashed line marks five flagship models released from September to November 2026. They have no height on the chart because no lab has disclosed their training compute and Epoch has published no estimate for any of them; the table below lists them.</figcaption>
 </figure>
 
 <p>Epoch's own estimates put GPT-4 at about 2e25 FLOP and Gemini Ultra at about 5e25, against GPT-3's roughly 3e23 in 2020. <span class="tag hi">HIGH</span> The largest runs it has estimated since then sit between about 3.5e26 (Grok 3, February 2025) and 9.4e26 (GPT-6 Astra, September 2026), with the Astra figure uncertain to within roughly a factor of two either way. Grok 3 was the first model in Epoch's dataset estimated above 1e26. <span class="tag md">MED</span></p>
+
+<h3>The current flagships, and why they are not plotted</h3>
+<p>The newest flagship models are missing from Figure 3 for one reason: there is no number to plot. Of the six listed here, all released since September 2026, only the first has a public estimate.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Model</th><th>Developer</th><th>Released</th><th>Training compute</th><th>Epoch models dataset</th></tr></thead>
+<tbody>
+<tr><td>GPT-6 Astra</td><td>OpenAI</td><td>Sep 3, 2026</td><td>About 9.4e26 FLOP, Epoch estimate</td><td>Listed with an estimate; plotted</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Anthropic</td><td>Sep 22, 2026</td><td>Not disclosed</td><td>Listed, no estimate</td></tr>
+<tr><td>Claude Fable 5.2</td><td>Anthropic</td><td>Nov 9, 2026</td><td>Not disclosed</td><td>Listed, no estimate</td></tr>
+<tr><td>Gemini 4 Carbon</td><td>Google DeepMind</td><td>Nov 10, 2026</td><td>Not disclosed</td><td>Listed, no estimate</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>OpenAI</td><td>Nov 17, 2026</td><td>Not disclosed</td><td>Not yet listed</td></tr>
+<tr><td>Gemini 4 Neon</td><td>Google DeepMind</td><td>Nov 18, 2026</td><td>Not disclosed</td><td>Not yet listed</td></tr>
+</tbody>
+</table>
+</div>
+<p>Read on December 9, 2026. A model moves onto the chart once a lab discloses a figure or Epoch publishes an estimate. <span class="tag md">MED</span></p>
 
 <h3>The capital, in December 2026</h3>
 <p>The same growth now shows up in buildings and budgets. Epoch estimates that the largest operating AI data center, Colossus 2 in Memphis, draws about 1.25 gigawatts of IT power and holds about 1.5 million <span class="term">H100-equivalents</span>, meaning compute expressed as the number of Nvidia H100 chips that would supply it. A second site has also passed 1 gigawatt. Epoch puts a typical 1-gigawatt site at roughly $38 billion of up-front capital and about two years to build. <span class="tag md">MED</span> This is the plant a frontier training run occupies, and it is paid for before the first token is sold, which is the capital side of the split in Section 1.</p>
@@ -599,7 +625,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <li><span class="tag hi">HIGH</span>Section 5 threat classes and controls follow the OWASP Top 10 for LLM and Agentic Applications, MITRE ATLAS and NIST AI RMF categories. Prompt injection's unsolved status is the characterization of an OWASP contributor, and OWASP's own Top 10 offers mitigations rather than a fix.</li>
   <li><span class="tag md">MED</span>Section 5 status badges (Partial / Rare / Unsolved) are the author's assessment of typical 2026 production deployments, inferred from the incident record; they are not survey data. Counts of exposed MCP servers, CVEs and downloads are as reported by security vendors and researchers with a commercial interest in the topic. The reference-server advisory is cited from the GitHub advisory itself; Adversa AI's November digest is where it was found.</li>
   <li><span class="tag lo">LOW</span>The "up to 200,000 vulnerable MCP instances" figure is an extrapolation by OX Security, not a scan.</li>
+  <li><span class="tag md">MED</span>The current-flagships table in Section 3 was compiled on Dec 9, 2026. Dataset status is from Epoch's notable-models file (marked updated Dec. 4, 2026), and Epoch's page for Claude Fable 5.2 lists its training compute as unknown. Release dates for Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Carbon are the ones Epoch records; those for GPT-6.2 Astra and Gemini 4 Neon are from press coverage.</li>
   <li><span class="tag md">MED</span>The four 2025–26 chart points are Epoch AI estimates, not lab disclosures; Epoch rates Grok 3, GPT-4.5 and GPT-6 Astra likely and Grok 4 speculative. All four were unchanged on Dec 9, 2026, when GPT-6 Astra was still the most recent model in Epoch's frontier-models file (last updated Nov. 16, 2026) with a compute estimate; no model released since then appears there with one.</li>
+</ul>
+
+<h3>Changes in REV 1.7 (December 9, 2026)</h3>
+<ul>
+  <li><span class="term">Current flagships added to Section 3.</span> Figure 3 now carries a dashed line and a note for the five flagship models released from September to November 2026 that have no disclosed or estimated training compute: Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra and Gemini 4 Neon. A new table lists them with release dates and their status in Epoch's data.</li>
+  <li><span class="term">Corrected the Figure 3 caption.</span> REV 1.6 said the November 2026 flagship models do not appear in Epoch's data. Claude Fable 5.2 and Gemini 4 Carbon do appear there, with no training-compute figure. The caption now gives the right reason they are not plotted.</li>
 </ul>
 
 <h3>Changes in REV 1.6 (December 9, 2026)</h3>
@@ -633,7 +666,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <ul>
   <li><a href="https://epoch.ai/trends">Epoch AI — Trends in Artificial Intelligence</a> (compute growth rate, doubling time, cost growth, chip sales, data-center cost and build time)</li>
   <li><a href="https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year">Epoch AI — Training compute of frontier AI models grows by 4–5× per year</a> (GPT-3, GPT-4, Gemini Ultra estimates)</li>
-  <li><a href="https://epoch.ai/data/ai-models">Epoch AI — Data on AI Models</a> (notable and frontier models datasets, including the 2025–26 estimates)</li>
+  <li><a href="https://epoch.ai/data/ai-models">Epoch AI — Data on AI Models</a> (notable and frontier models datasets, including the 2025–26 estimates and the rows without one)</li>
+  <li><a href="https://epoch.ai/models/claude-fable-5-2">Epoch AI — Claude Fable 5.2</a> (release date; training compute listed as unknown)</li>
   <li><a href="https://epoch.ai/data-insights/power-usage-trend">Epoch AI — Power usage of frontier training runs</a> (2.1× per year)</li>
   <li><a href="https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity">Epoch AI — Largest AI data centers by power capacity</a> (operating capacity, December 2026)</li>
   <li><a href="https://valueaddvc.com/ai-spending">Value Add VC — Big Tech AI spending 2026</a> (company capital-spending guidance as of October 29, 2026)</li>
@@ -657,7 +691,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </ul>
 
 <footer>
-  How AI Is Built and Implemented · REV 1.6 · December 9, 2026 · Vendor-reported and third-party figures are kept distinct throughout.
+  How AI Is Built and Implemented · REV 1.7 · December 9, 2026 · Vendor-reported and third-party figures are kept distinct throughout.
 </footer>
 
 </div>
