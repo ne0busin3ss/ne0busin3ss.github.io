@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How AI Is Built and Implemented — REV 1.7</title>
+<title>How AI Is Built and Implemented — REV 1.7.1</title>
 <meta name="description" content="High-level overview of how modern AI systems are built (data, pretraining, post-training, evaluation) and implemented (serving, orchestration, applications), with diagrams, a training-compute chart, and confidence-tagged provenance.">
 <style>
 :root{
@@ -131,7 +131,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <h1>How AI Is Built and Implemented</h1>
   <p class="sub">The lifecycle, the mechanism inside the model, the scale economics, and the software layer that turns a model into a product.</p>
   <div class="meta">
-    <span class="pill rev">REV 1.7</span>
+    <span class="pill rev">REV 1.7.1</span>
     <span class="pill">December 9, 2026</span>
     <span class="pill">Confidence-tagged · provenance at end</span>
     <a class="dl" href="how-ai-is-built-light.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download PDF · light</a>
@@ -295,7 +295,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </figure>
 
 <div class="callout">
-  <p style="margin:0"><span class="term">How to read "2e25 FLOP".</span> A FLOP is one floating-point operation: a single piece of arithmetic, such as multiplying two numbers. Training compute is the count of every such calculation the chips performed to train a model, so it measures total work done, not speed. The "e" is shorthand for "followed by this many zeros": 2e25 is a 2 followed by 25 zeros, or 20 septillion calculations, and each step up the scale in Figure 3 is ten times the one below. For a sense of size, a single Nvidia H100 chip running flat out performs about a quadrillion calculations a second (1e15) and would still need more than 600 years to reach 2e25. Labs finish in weeks or months by running tens of thousands of chips at once.</p>
+  <p style="margin:0 0 10px"><span class="term">How to read Figure 3.</span> Each marker is one AI model. Its position from left to right is the year it was released, and its height is the total computing work used to train it.</p>
+  <ul style="margin:0">
+    <li><b>The unit.</b> FLOP stands for floating-point operation: a single piece of arithmetic, such as multiplying two numbers. Training compute counts every such calculation the chips performed, so it measures total work done, not speed.</li>
+    <li><b>The numbers.</b> A label such as 1e24 is a short way to write a very large number. The figure after the "e" is the number of zeros, so 1e24 is a 1 followed by 24 zeros. A figure in front multiplies it, so 5e25 is five times 1e25. In words, 1e18 is a quintillion, 1e21 a sextillion, 1e24 a septillion and 1e27 an octillion.</li>
+    <li><b>The scale.</b> Each line up the chart is ten times the line below it, not a fixed amount more. A model two lines higher used a hundred times the compute, and three lines higher a thousand times.</li>
+    <li><b>The markers.</b> A circle is a figure the developer reported. A triangle is an outside estimate, and the short bar on one of them shows how uncertain that estimate is. The dashed line marks models that have been released with no figure at all.</li>
+    <li style="margin-bottom:0"><b>A sense of size.</b> One Nvidia H100 chip running flat out performs about 1e15 calculations a second, which is a quadrillion. A training run of 2e25 would keep that single chip busy for more than 600 years, which is why labs run tens of thousands of chips at once.</li>
+  </ul>
 </div>
 <p>Epoch's own estimates put GPT-4 at about 2e25 FLOP (20 septillion calculations) and Gemini Ultra at about 5e25, against GPT-3's roughly 3e23 in 2020. <span class="tag hi">HIGH</span> The largest runs it has estimated since then sit between about 3.5e26 (Grok 3, February 2025) and 9.4e26 (GPT-6 Astra, September 2026), with the Astra figure uncertain to within roughly a factor of two either way. Grok 3 was the first model in Epoch's dataset estimated above 1e26. <span class="tag md">MED</span></p>
 
@@ -628,9 +635,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <li><span class="tag hi">HIGH</span>Section 5 threat classes and controls follow the OWASP Top 10 for LLM and Agentic Applications, MITRE ATLAS and NIST AI RMF categories. Prompt injection's unsolved status is the characterization of an OWASP contributor, and OWASP's own Top 10 offers mitigations rather than a fix.</li>
   <li><span class="tag md">MED</span>Section 5 status badges (Partial / Rare / Unsolved) are the author's assessment of typical 2026 production deployments, inferred from the incident record; they are not survey data. Counts of exposed MCP servers, CVEs and downloads are as reported by security vendors and researchers with a commercial interest in the topic. The reference-server advisory is cited from the GitHub advisory itself; Adversa AI's November digest is where it was found.</li>
   <li><span class="tag lo">LOW</span>The "up to 200,000 vulnerable MCP instances" figure is an extrapolation by OX Security, not a scan.</li>
-  <li><span class="tag hi">HIGH</span>The plain-language FLOP note in Section 3 is arithmetic. Epoch's hardware data gives the Nvidia H100 a peak of about 9.9e14 FLOP per second, and 2e25 divided by that is about 2e10 seconds, or roughly 640 years. Chips in a real training run work below their peak, so the true figure would be longer.</li>
+  <li><span class="tag hi">HIGH</span>The size comparison in the Figure 3 reading guide is arithmetic. Epoch's hardware data gives the Nvidia H100 a peak of about 9.9e14 FLOP per second, and 2e25 divided by that is about 2e10 seconds, or roughly 640 years. Chips in a real training run work below their peak, so the true figure would be longer.</li>
   <li><span class="tag md">MED</span>The current-flagships table in Section 3 was compiled on Dec 9, 2026. Dataset status is from Epoch's notable-models file (marked updated Dec. 4, 2026), and Epoch's page for Claude Fable 5.2 lists its training compute as unknown. Release dates for Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Carbon are the ones Epoch records; those for GPT-6.2 Astra and Gemini 4 Neon are from press coverage.</li>
   <li><span class="tag md">MED</span>The four 2025–26 chart points are Epoch AI estimates, not lab disclosures; Epoch rates Grok 3, GPT-4.5 and GPT-6 Astra likely and Grok 4 speculative. All four were unchanged on Dec 9, 2026, when GPT-6 Astra was still the most recent model in Epoch's frontier-models file (last updated Nov. 16, 2026) with a compute estimate; no model released since then appears there with one.</li>
+</ul>
+
+<h3>Changes in REV 1.7.1 (December 9, 2026)</h3>
+<ul>
+  <li><span class="term">Reading guide for Figure 3.</span> The note on one figure, 2e25 FLOP, is replaced by a general guide to the chart: what the unit is, how to read any of the numbers, how the scale works, and what each marker means.</li>
 </ul>
 
 <h3>Changes in REV 1.7 (December 9, 2026)</h3>
@@ -697,7 +709,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </ul>
 
 <footer>
-  How AI Is Built and Implemented · REV 1.7 · December 9, 2026 · Vendor-reported and third-party figures are kept distinct throughout.
+  How AI Is Built and Implemented · REV 1.7.1 · December 9, 2026 · Vendor-reported and third-party figures are kept distinct throughout.
 </footer>
 
 </div>
