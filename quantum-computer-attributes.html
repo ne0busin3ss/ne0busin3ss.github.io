@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Mechanics Inside a Quantum Computer — REV 1.0</title>
+<meta name="description" content="The quantum-mechanical properties a quantum computer relies on: superposition, entanglement, interference, unitary gates, measurement, no-cloning and decoherence. Includes an interactive Grover's-search stepper on 3 qubits and reference tables of the properties and of qubit hardware.">
+<style>
+/* Plan: light by default, with a dark version the reader switches to (or opens with #dark). One reading column, the stepper set off as the only panel, tables as plain ruled grids. */
+:root.dark{--paper:#14161a;--ink:#eceef1;--soft:#a5abb5;--rule:#31353c;--wash:#1c1f24;--blue:#5a9bf0;--orange:#f08a4b;--grid:#262a30;--axis:#6b727c;--hover:#262b33;color-scheme:dark}
+:root{--paper:#ffffff;--ink:#111111;--soft:#4a4f57;--rule:#d5d9e0;--wash:#f3f5f8;--blue:#1f5fbf;--orange:#c2500f;--grid:#e6e9ee;--axis:#8a9099;--hover:#e8edf5;
+--display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:34px}h2{font-size:24px}
+p{margin:0;max-width:66ch}
+section{display:flex;flex-direction:column;gap:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.m{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:16px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@page{size:letter;margin:15mm 0}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding-top:0;padding-bottom:0;gap:30px}#bT,.btns{display:none!important}#msg{min-height:0!important}#chart{max-width:540px;margin:0 auto}.panel,tr,.points li,h2{break-inside:avoid}h2{break-after:avoid}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<header style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:flex-end"><button id="bT" type="button" class="quiet" aria-pressed="false">Switch to dark</button></div>
+<h1>Quantum mechanics inside a quantum computer</h1>
+<p style="font-size:19px;color:var(--soft)">A quantum computer is built on a small set of quantum-mechanical properties: superposition, entanglement, interference and measurement. Decoherence is the property the hardware has to fight.</p>
+</header>
+
+<style>
+.panel{background:var(--wash);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.tile span{display:block;font-size:13px;color:var(--soft)}
+.tile b{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--hover)}
+button:active{transform:translateY(1px)}
+button.quiet{border-color:var(--rule);color:var(--soft)}
+#msg{min-height:4.8em;font-size:15px;color:var(--ink);max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#chart{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+#chart text{font-family:var(--body);font-size:13px;fill:var(--soft)}
+#chart .bit{font-family:var(--mono);font-size:14px;fill:var(--ink)}
+#chart .val{font-size:12px;fill:var(--ink);font-variant-numeric:tabular-nums}
+#chart rect.bar{transition:y .4s ease,height .4s ease;fill:var(--blue)}
+#chart rect.bar.ans{fill:var(--orange)}
+#chart .grid line{stroke:var(--grid)}
+#chart .axis{stroke:var(--axis)}
+</style>
+<section aria-labelledby="h-step">
+<h2 id="h-step">Watch three of them work: Grover's search on 3 qubits</h2>
+<p>Three qubits give eight possible bit strings. One of them, 101, is the answer being searched for. Press the buttons in order, then repeat steps 2 and 3 once more before measuring.</p>
+<div class="panel">
+  <div class="tiles">
+    <div class="tile"><span>Chance of reading 101</span><b id="pm">0.0%</b></div>
+    <div class="tile"><span>Interference rounds</span><b id="rd">0</b></div>
+    <div class="tile"><span>Last measurement</span><b id="ms" style="font-family:var(--mono)">none</b></div>
+  </div>
+  <div class="btns">
+    <button id="bH" type="button">1. Superpose</button>
+    <button id="bO" type="button">2. Mark the answer</button>
+    <button id="bD" type="button">3. Interfere</button>
+    <button id="bM" type="button">4. Measure</button>
+    <button id="bR" type="button" class="quiet">Reset</button>
+  </div>
+  <p id="msg" aria-live="polite">The register starts in |000⟩. One amplitude equals 1 and the other seven equal 0.</p>
+  <div class="legend">
+    <span><i style="background:var(--blue)"></i>Other bit strings</span>
+    <span><i style="background:var(--orange)"></i>The answer, 101</span>
+    <span>Bar height is the amplitude. Probability is the amplitude squared.</span>
+  </div>
+  <svg id="chart" viewBox="0 0 720 336" role="img" aria-label="Bar chart of the signed amplitudes of the eight 3-qubit basis states, 000 through 111. It updates with each button.">
+    <g class="grid" stroke-width="1">
+      <line x1="60" x2="700" y1="20" y2="20"/><line x1="60" x2="700" y1="85" y2="85"/>
+      <line x1="60" x2="700" y1="215" y2="215"/><line x1="60" x2="700" y1="280" y2="280"/>
+    </g>
+    <line class="axis" x1="60" x2="700" y1="150" y2="150" stroke-width="1.5"/>
+    <g text-anchor="end">
+      <text x="50" y="24">1.0</text><text x="50" y="89">0.5</text><text x="50" y="154">0</text>
+      <text x="50" y="219">−0.5</text><text x="50" y="284">−1.0</text>
+    </g>
+    <text x="16" y="150" transform="rotate(-90 16 150)" text-anchor="middle">Amplitude</text>
+    <g id="bars"></g>
+  </svg>
+</div>
+</section>
+
+<section aria-labelledby="h-nums">
+<h2 id="h-nums">The same run as numbers</h2>
+<p>Marking changes no probability. It only flips a sign. Interference then turns that sign into a large difference in probability.</p>
+<div class="tw"><table>
+<thead><tr><th>After</th><th class="num">Amplitude of each other string</th><th class="num">Amplitude of 101</th><th class="num">Chance of reading 101</th></tr></thead>
+<tbody>
+<tr><td>Superpose</td><td class="num">0.354</td><td class="num">0.354</td><td class="num">12.5%</td></tr>
+<tr><td>Mark</td><td class="num">0.354</td><td class="num">−0.354</td><td class="num">12.5%</td></tr>
+<tr><td>Interfere (round 1)</td><td class="num">0.177</td><td class="num">0.884</td><td class="num">78.1%</td></tr>
+<tr><td>Mark</td><td class="num">0.177</td><td class="num">−0.884</td><td class="num">78.1%</td></tr>
+<tr><td>Interfere (round 2)</td><td class="num">−0.088</td><td class="num">0.972</td><td class="num">94.5%</td></tr>
+</tbody></table></div>
+<p>A classical search of 8 items needs 4.5 looks on average. This needs 2. For N items the quantum count grows as √N and the classical count as N/2.</p>
+</section>
+
+<section aria-labelledby="h-attr">
+<h2 id="h-attr">The properties and what each one does</h2>
+<div class="tw"><table>
+<thead><tr><th style="width:21%">Property</th><th style="width:33%">In symbols</th><th>Job in the machine</th></tr></thead>
+<tbody>
+<tr><td>Discrete energy levels</td><td class="m">ΔE = ħω</td><td>Two levels define the qubit. The lower is |0⟩ and the upper is |1⟩.</td></tr>
+<tr><td>Superposition</td><td class="m">|ψ⟩ = α|0⟩ + β|1⟩<br>|α|² + |β|² = 1</td><td>A register of n qubits carries 2<sup>n</sup> complex amplitudes at once.</td></tr>
+<tr><td>Entanglement</td><td class="m">(|00⟩ + |11⟩)/√2</td><td>This state cannot be written as one qubit's state times the other's. Two-qubit gates such as CNOT create it, and it is what makes the full 2<sup>n</sup> space reachable.</td></tr>
+<tr><td>Interference</td><td class="m">P = |a₁ + a₂|²</td><td>Amplitudes add first and get squared second. Wrong answers cancel and right answers reinforce. This is the source of the speedup.</td></tr>
+<tr><td>Unitary evolution</td><td class="m">U = exp(−iHt/ħ)<br>U†U = 1</td><td>Every gate is a reversible rotation of the state, driven by a timed pulse that shapes the Hamiltonian H.</td></tr>
+<tr><td>Measurement</td><td class="m">P(x) = |α<sub>x</sub>|²</td><td>Readout returns n ordinary bits and destroys the superposition.</td></tr>
+<tr><td>No-cloning</td><td class="m">no U: |ψ⟩|0⟩ → |ψ⟩|ψ⟩</td><td>An unknown qubit cannot be copied for backup. Error correction spreads one logical qubit across many entangled physical ones.</td></tr>
+<tr><td>Decoherence</td><td class="m">T₁, T₂</td><td>Stray coupling to the surroundings acts like an unwanted measurement. The phase relations decay over the times T₁ and T₂, which sets how long a computation can run.</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.points{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.points li{border-left:3px solid var(--blue);padding:2px 0 2px 16px;max-width:68ch}
+.points b{display:block;font-weight:600}
+</style>
+<section aria-labelledby="h-prec">
+<h2 id="h-prec">Three points to be precise about</h2>
+<ul class="points">
+<li><b>One readout returns one bit string.</b>Superposition holds 2<sup>n</sup> amplitudes, yet a measurement hands back a single answer. An algorithm wins only if interference piles probability onto the right answer before readout. That is step 3 in the stepper.</li>
+<li><b>Entanglement is what makes simulation hard.</b>Without it, n qubits need only 2n numbers to describe. With it, all 2<sup>n</sup> are needed: about 10<sup>15</sup> at 50 qubits and about 10<sup>90</sup> at 300, more than the number of atoms in the observable universe.</li>
+<li><b>Phase carries the information.</b>After step 2 the probabilities are the same as before. Only the sign of one amplitude changed, and a measurement cannot see a sign until interference converts it into a probability.</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-hw">
+<h2 id="h-hw">How hardware gets a two-level system</h2>
+<div class="tw"><table>
+<thead><tr><th style="width:24%">Platform</th><th style="width:36%">The two levels</th><th>Physics doing the work</th></tr></thead>
+<tbody>
+<tr><td>Superconducting circuit (transmon)</td><td>Lowest two states of an anharmonic electrical oscillator</td><td>Josephson tunneling of Cooper pairs, run near 10 to 20 mK</td></tr>
+<tr><td>Trapped ions</td><td>Two hyperfine or optical states of one ion</td><td>Laser-driven transitions. Shared vibration couples the ions.</td></tr>
+<tr><td>Neutral atoms</td><td>Two hyperfine ground states</td><td>Rydberg blockade supplies the two-qubit gate</td></tr>
+<tr><td>Photons</td><td>Polarization or path</td><td>Beam-splitter interference and measurement-induced gates</td></tr>
+<tr><td>Silicon spins</td><td>Electron or nuclear spin, up or down</td><td>Zeeman splitting in a magnetic field, with exchange coupling between neighbors</td></tr>
+</tbody></table></div>
+<p>The transmon is a quantum harmonic oscillator made slightly anharmonic. A pure oscillator has equally spaced levels, so a pulse that drives 0 to 1 would also drive 1 to 2. The Josephson junction makes the spacing unequal, and a microwave pulse tuned to the bottom gap then addresses only |0⟩ and |1⟩.</p>
+</section>
+
+</main>
+<script>
+(function(){
+var T=5,N=8,NS='http://www.w3.org/2000/svg',Z=150,S=130;
+var g=document.getElementById('bars'),bars=[],vals=[];
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+for(var i=0;i<N;i++){
+  var cx=100+80*i,bit=('00'+i.toString(2)).slice(-3);
+  var r=el('rect',{'class':i===T?'bar ans':'bar',x:cx-18,y:Z,width:36,height:0,rx:3});
+  var v=el('text',{'class':'val',x:cx,y:Z-6,'text-anchor':'middle'});
+  var b=el('text',{'class':'bit',x:cx,y:306,'text-anchor':'middle'});b.textContent=bit;
+  g.appendChild(r);g.appendChild(v);g.appendChild(b);
+  if(i===T){var m=el('text',{x:cx,y:324,'text-anchor':'middle'});m.textContent='answer';m.setAttribute('style','fill:var(--orange);font-size:12px');g.appendChild(m);}
+  bars.push(r);vals.push(v);
+}
+var a,rounds,meas;
+function id(x){return document.getElementById(x);}
+function say(t){id('msg').textContent=t;}
+function fmt(x){var s=(Math.abs(x)<0.0005?0:x).toFixed(3);return s==='0.000'?'0':s.replace('-','−');}
+function draw(){
+  for(var i=0;i<N;i++){
+    var h=Math.abs(a[i])*S,up=a[i]>=0;
+    bars[i].setAttribute('y',up?Z-h:Z);bars[i].setAttribute('height',h);
+    vals[i].setAttribute('y',up?Z-h-6:Z+h+15);vals[i].textContent=fmt(a[i]);
+  }
+  id('pm').textContent=(a[T]*a[T]*100).toFixed(1)+'%';
+  id('rd').textContent=rounds;id('ms').textContent=meas;
+}
+function reset(){a=[1,0,0,0,0,0,0,0];rounds=0;meas='none';say('The register starts in |000⟩. One amplitude equals 1 and the other seven equal 0.');draw();}
+function superpose(){
+  for(var b=0;b<3;b++){var n=a.slice(),m=1<<b;
+    for(var i=0;i<N;i++)if(!(i&m)){n[i]=(a[i]+a[i|m])/Math.SQRT2;n[i|m]=(a[i]-a[i|m])/Math.SQRT2;}
+    a=n;}
+  var flat=a.every(function(v){return Math.abs(v-a[0])<1e-9;});
+  say(flat?'Superposition. A Hadamard gate on each qubit spreads the state evenly over all 8 bit strings. Every amplitude is 1/√8 ≈ 0.354, so each outcome has a 12.5% chance.':'Superposition. A Hadamard gate on each qubit mixes the amplitudes. Starting from anything other than |000⟩, the result is uneven. Press Reset for the standard run.');
+  draw();
+}
+function mark(){a[T]=-a[T];
+  say('Marking. The oracle multiplies the amplitude of 101 by −1. No probability changes, because the sign squares away. The answer is now recorded only in the relative phase.');draw();}
+function interfere(){var mean=0;for(var i=0;i<N;i++)mean+=a[i]/N;
+  a=a.map(function(v){return 2*mean-v;});rounds++;
+  say('Interference. Every amplitude is reflected about the mean, '+fmt(mean)+'. An amplitude below the mean lands above it and one above lands below. The answer 101 now has a '+(a[T]*a[T]*100).toFixed(1)+'% chance.');draw();}
+function measure(){var r=Math.random(),k=N-1;
+  for(var i=0;i<N;i++){r-=a[i]*a[i];if(r<=0){k=i;break;}}
+  var p=a[k]*a[k]*100;a=a.map(function(_,i){return i===k?1:0;});meas=('00'+k.toString(2)).slice(-3);
+  say('Measurement. The Born rule picked '+meas+', which had a '+p.toFixed(1)+'% chance. The superposition is gone and the register now holds 3 ordinary bits. Press Reset to run again.');draw();}
+id('bH').addEventListener('click',superpose);id('bO').addEventListener('click',mark);
+id('bD').addEventListener('click',interfere);id('bM').addEventListener('click',measure);
+id('bR').addEventListener('click',reset);
+reset();
+var root=document.documentElement,KEY='qc-theme';
+function setTheme(d){root.classList.toggle('dark',d);id('bT').textContent=d?'Switch to light':'Switch to dark';id('bT').setAttribute('aria-pressed',d?'true':'false');}
+function saved(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function fromHash(){return location.hash==='#dark'?true:location.hash==='#light'?false:null;}
+var h=fromHash();setTheme(h!==null?h:saved()==='dark');
+id('bT').addEventListener('click',function(){var d=!root.classList.contains('dark');setTheme(d);try{localStorage.setItem(KEY,d?'dark':'light');}catch(e){}});
+window.addEventListener('hashchange',function(){var x=fromHash();if(x!==null)setTheme(x);});
+})();
+</script>
+</body>
+</html>

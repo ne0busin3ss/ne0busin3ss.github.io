@@ -11,6 +11,12 @@ The common thread is AI: how it is built, what it costs, and the tools it can bu
 | [Why Enterprises Pay the Frontier Premium](https://ne0busin3ss.github.io/frontier-premium-economics.html) | The economics of choosing frontier proprietary models over open weights: the unit of output, error compounding, the labor denominator, substitution modes, threshold-gated value and self-hosting cost. | [PDF](frontier-premium-economics.pdf) |
 | [How AI Is Built and Implemented](https://ne0busin3ss.github.io/how-ai-is-built.html) | The lifecycle from training to inference, what happens inside the model, the scale economics, the implementation stack and its security layer. | [Light](how-ai-is-built-light.pdf) · [Dark](how-ai-is-built-dark.pdf) |
 
+## Physics
+
+| Page | What it covers | PDF |
+|---|---|---|
+| [Quantum Mechanics Inside a Quantum Computer](https://ne0busin3ss.github.io/quantum-computer-attributes.html) | The quantum-mechanical properties a quantum computer relies on: superposition, entanglement, interference, measurement, no-cloning and decoherence, with an interactive Grover's-search stepper on 3 qubits and a table of qubit hardware. | [Light](quantum-computer-attributes-light.pdf) · [Dark](quantum-computer-attributes-dark.pdf) |
+
 ## Built with Claude
 
 | Page | What it covers |
