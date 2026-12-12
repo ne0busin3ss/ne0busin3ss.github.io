@@ -15,7 +15,7 @@ The common thread is AI: how it is built, what it costs, and the tools it can bu
 
 | Page | What it covers | PDF |
 |---|---|---|
-| [Quantum Mechanics Inside a Quantum Computer](https://ne0busin3ss.github.io/quantum-computer-attributes.html) | The quantum-mechanical properties a quantum computer relies on: superposition, entanglement, interference, measurement, no-cloning and decoherence, with an interactive Grover's-search stepper on 3 qubits and a table of qubit hardware. | [Light](quantum-computer-attributes-light.pdf) · [Dark](quantum-computer-attributes-dark.pdf) |
+| [Quantum Mechanics Inside a Quantum Computer](https://ne0busin3ss.github.io/quantum-computer-attributes.html) | The quantum-mechanical properties a quantum computer relies on: superposition, entanglement, interference, measurement, no-cloning and decoherence, with an interactive Grover's-search stepper on 3 qubits, a step-by-step explanation of the search for newcomers (including how the oracle marks the answer), and a table of qubit hardware. | [Light](quantum-computer-attributes-light.pdf) · [Dark](quantum-computer-attributes-dark.pdf) |
 
 ## Built with Claude
 
